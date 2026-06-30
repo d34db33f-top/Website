@@ -52,8 +52,13 @@
   #terminal-container{border:1px solid #1a1a30;border-radius:4px;overflow:hidden}
   .terminal{background:#0a0a12 !important;font-family:'JetBrains Mono',monospace !important;font-size:0.8rem !important;padding:0.5rem !important}
   .terminal .cmd .prompt{color:#00e5ff !important}
+  .member {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
 
-  /* 項目 5：RWD 手機版排版強化 */
+  /* RWD 手機版排版強化 */
   @media (max-width: 768px) {
     .hero-title { font-size: 2rem; }
     .stats, .members { grid-template-columns: 1fr; gap: 1rem; }
@@ -69,7 +74,9 @@
 <div class="site">
   <div class="nav">
     <div class="logo">0xD34DB33F.top</div>
-    <div class="nav-links"></div>
+    <div class="nav-links">
+      <a href="mailto:contact@0xd34db33f.top">contact</a>
+    </div>
   </div>
 
   <div class="hero">
@@ -90,25 +97,38 @@
   </div>
 
   <div class="section">
-    <div class="section-label">members</div>
-    <div class="members">
-      <div class="member">
-        <div class="member-handle">PGpenguin72</div>
-        <div class="member-role">team lead</div>
-        <div class="tags"><span class="tag">osint</span><span class="tag">web</span></div>
+  <div class="section-label">members</div>
+
+  <div class="members">
+
+    <a class="member" href="https://pg72.tw/" target="_blank">
+      <div class="member-handle">PGpenguin72</div>
+      <div class="member-role">team lead</div>
+      <div class="tags">
+        <span class="tag">osint</span>
+        <span class="tag">web</span>
       </div>
-      <div class="member">
-        <div class="member-handle">zackzheng1121</div>
-        <div class="member-role">team member</div>
-        <div class="tags"><span class="tag">osint</span></div>
+    </a>
+
+    <a class="member" href="https://zack.siiway.org/" target="_blank">
+      <div class="member-handle">zackzheng1121</div>
+      <div class="member-role">team member</div>
+      <div class="tags">
+        <span class="tag">osint</span>
       </div>
-      <div class="member">
-        <div class="member-handle">Leaf_0223</div>
-        <div class="member-role">team member</div>
-        <div class="tags"><span class="tag">reverse</span><span class="tag">web</span></div>
+    </a>
+
+    <a class="member" href="https://51511.github.io/Personal-Website/" target="_blank">
+      <div class="member-handle">Leaf_0223</div>
+      <div class="member-role">team member</div>
+      <div class="tags">
+        <span class="tag">reverse</span>
+        <span class="tag">web</span>
       </div>
-    </div>
+    </a>
+
   </div>
+</div>
 
   <div class="section">
     <div class="section-label">recent CTFs</div>
@@ -123,7 +143,7 @@
 
   <div class="section">
     <div class="section-label">writeups</div>
-    <div style="color: #555; font-size: 0.8rem; font-style: italic; letter-spacing: 1px;"></div>
+<!-- <div style="color: #555; font-size: 0.8rem; font-style: italic; letter-spacing: 1px;">// 目前從缺 (Coming soon...)</div> -->
   </div>
 
   <div id="shell-wrap">
@@ -159,7 +179,7 @@ const members={
   Leaf_0223:{role:'team member',skills:['reverse','web']}
 };
 
-// 3. F12 開發人員工具彩蛋 (參考 Ivon 的網頁彩蛋作法)
+// 3. F12 開發人員工具彩蛋
 console.log(
   ">> Oh? Look who found the developer console. Clever boy.\n" +
   ">> Use this token in the website terminal to get your prize.\n" +
@@ -180,6 +200,7 @@ $(function(){
       this.echo('  [[;#a0a0c0;]ctftime]         — view CTFtime profile');
       this.echo('  [[;#a0a0c0;]neofetch]        — show system info & ASCII art');
       this.echo('  [[;#a0a0c0;]writeups]        — list solution reports');
+      this.echo('  [[;#a0a0c0;]contact]         — get team contact info');
       this.echo('  [[;#a0a0c0;]flag <token>]    — claim your flag if you found the secret');
       this.echo('  [[;#a0a0c0;]clear]           — clear terminal');
     },
@@ -187,6 +208,7 @@ $(function(){
       this.echo('[[;#00e5ff;]0xD34DB33F] — CTF team from Taiwan');
       this.echo('founded: 2026 | members: 3 | status: [[;#00e5ff;]active]');
       this.echo('CTFtime: [[;#00e5ff;]https://ctftime.org/team/440429]');
+      this.echo('contact: [[;#00e5ff;]contact@0xd34db33f.top]');
     },
     members: function(){
       this.echo('[[;#00e5ff;]team roster:]');
@@ -226,10 +248,12 @@ $(function(){
       this.echo('[[;#a0a0c0;]SHELL:]     JQuery-Terminal-Custom');
     },
     writeups: function(){
-      this.echo('[[;#ffcc00;]// 目前從缺 (Coming soon...)]');
-      this.echo('We are currently busy pwning. Writeups will be deployed shortly.');
+      //this.echo('[[;#ffcc00;]// 目前從缺 (Coming soon...)]')
+      //this.echo('We are currently busy pwning. Writeups will be deployed shortly.');
     },
-    // 連動 F12 彩蛋的驗證邏輯
+    contact: function(){
+      this.echo('[[;#00e5ff;]Email:] contact@0xd34db33f.top');
+    },
     flag: function(token){
       if(!token) {
         this.echo('[[;#ff4455;]nice try.]');
