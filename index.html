@@ -275,8 +275,11 @@ $(function(){
     height: 240,
     background: '#0a0a12',
     outputLimit: 80,
-    focus: true
+    focus: false
   });
+  window.scrollTo(0, 0);
+  setTimeout(() => window.scrollTo(0, 0), 0);
+  setTimeout(() => window.scrollTo(0, 0), 150);
 });
 </script>
 </body>
