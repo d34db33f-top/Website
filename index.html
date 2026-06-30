@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0xD34DB33F.top</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.46.1/css/jquery.terminal.min.css"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  .site{font-family:'JetBrains Mono',monospace;background:#08080f;color:#e0e0f0;width:100%;overflow:hidden}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-bottom:1px solid #1a1a30}
+  .logo{color:#00e5ff;font-size:1.1rem;font-weight:700;letter-spacing:2px}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{color:#888;font-size:0.75rem;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:#00e5ff}
+  .hero{padding:4rem 2rem 3rem;border-bottom:1px solid #1a1a30;position:relative}
+  .hero-pre{color:#00e5ff;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;opacity:0.7}
+  .hero-title{font-size:2.8rem;font-weight:700;line-height:1.1;color:#fff;margin-bottom:1rem}
+  .hero-title span{color:#00e5ff}
+  .terminal-line{font-size:0.85rem;color:#555;margin-bottom:0.4rem}
+  .terminal-line .prompt{color:#00e5ff}
+  .terminal-line .cmd{color:#a0a0c0}
+  #typed-output{color:#00e5ff;font-size:0.9rem;margin-top:1rem;min-height:1.4rem}
+  .blink-cursor{display:inline-block;width:8px;height:1rem;background:#00e5ff;margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .grid-bg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.03;pointer-events:none;background-image:linear-gradient(#00e5ff 1px,transparent 1px),linear-gradient(90deg,#00e5ff 1px,transparent 1px);background-size:40px 40px}
+  .section{padding:2.5rem 2rem;border-bottom:1px solid #1a1a30}
+  .section-label{color:#00e5ff;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+  .section-label::after{content:'';flex:1;height:1px;background:#1a1a30}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .stat{background:#0d0d1a;border:1px solid #1a1a30;padding:1.25rem;border-radius:4px;transition:border-color 0.2s}
+  .stat:hover{border-color:#00e5ff44}
+  .stat-num{font-size:2rem;font-weight:700;color:#00e5ff;line-height:1}
+  .stat-label{font-size:0.65rem;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:0.4rem}
+  .members{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .member{background:#0d0d1a;border:1px solid #1a1a30;padding:1.25rem;border-radius:4px;transition:border-color 0.2s}
+  .member:hover{border-color:#00e5ff44}
+  .member-handle{color:#00e5ff;font-size:0.9rem;font-weight:700}
+  .member-role{color:#555;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;margin-top:0.25rem}
+  .tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem}
+  .tag{background:#111125;border:1px solid #222240;color:#6688aa;font-size:0.6rem;padding:0.2rem 0.5rem;border-radius:2px;letter-spacing:1px}
+  .ctfs{display:flex;flex-direction:column;gap:0.75rem}
+  .ctf-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;background:#0d0d1a;border:1px solid #1a1a30;border-radius:4px}
+  .ctf-name{color:#c0c0e0;font-size:0.8rem}
+  .ctf-place{color:#00e5ff;font-size:0.75rem;font-weight:700}
+  .ctf-year{color:#444;font-size:0.7rem}
+  .footer{padding:1.5rem 2rem;text-align:center;color:#333;font-size:0.65rem;letter-spacing:2px}
+  #shell-wrap{padding:0 2rem 2rem;background:#08080f}
+  #shell-wrap .section-label{color:#00e5ff;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;padding-top:2.5rem}
+  #shell-wrap .section-label::after{content:'';flex:1;height:1px;background:#1a1a30}
+  #terminal-container{border:1px solid #1a1a30;border-radius:4px;overflow:hidden}
+  .terminal{background:#0a0a12 !important;font-family:'JetBrains Mono',monospace !important;font-size:0.8rem !important;padding:0.5rem !important}
+  .terminal .cmd .prompt{color:#00e5ff !important}
+
+  /* 項目 5：RWD 手機版排版強化 */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2rem; }
+    .stats, .members { grid-template-columns: 1fr; gap: 1rem; }
+    .nav { padding: 1rem; }
+    .hero { padding: 3rem 1rem 2rem; }
+    .section { padding: 2rem 1rem; }
+    #shell-wrap { padding: 0 1rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site">
+  <div class="nav">
+    <div class="logo">0xD34DB33F.top</div>
+    <div class="nav-links"></div>
+  </div>
+
+  <div class="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-pre">// CTF Team · Taiwan</div>
+    <div class="hero-title">we don't<br>take <span>L</span>s.</div>
+    <div class="terminal-line"><span class="prompt" style="color:#00e5ff">$</span> <span class="cmd" style="color:#a0a0c0">cat /etc/motd</span></div>
+    <div id="typed-output"><span class="blink-cursor"></span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">stats</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">~</div><div class="stat-label">CTFs played</div></div>
+      <div class="stat"><div class="stat-num">~</div><div class="stat-label">Top 10 finishes</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Members</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">members</div>
+    <div class="members">
+      <div class="member">
+        <div class="member-handle">PGpenguin72</div>
+        <div class="member-role">team lead</div>
+        <div class="tags"><span class="tag">osint</span><span class="tag">web</span></div>
+      </div>
+      <div class="member">
+        <div class="member-handle">zackzheng1121</div>
+        <div class="member-role">team member</div>
+        <div class="tags"><span class="tag">osint</span></div>
+      </div>
+      <div class="member">
+        <div class="member-handle">Leaf_0223</div>
+        <div class="member-role">team member</div>
+        <div class="tags"><span class="tag">reverse</span><span class="tag">web</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">recent CTFs</div>
+    <div class="ctfs">
+      <div class="ctf-row">
+        <span class="ctf-name">NHNC</span>
+        <span class="ctf-place">~</span>
+        <span class="ctf-year">2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">writeups</div>
+    <div style="color: #555; font-size: 0.8rem; font-style: italic; letter-spacing: 1px;"></div>
+  </div>
+
+  <div id="shell-wrap">
+    <div class="section-label">terminal</div>
+    <div id="terminal-container">
+      <div id="term"></div>
+    </div>
+  </div>
+
+  <div class="footer">0xD34DB33F.top · taiwan · 2026 — present</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.terminal/2.46.1/js/jquery.terminal.min.js"></script>
+<script>
+// 1. 跑馬燈特效
+const phrases = ["hack the planet. capture the flag.","pwn or be pwned.","root is just the beginning."];
+let pi=0,ci=0,deleting=false;
+const el=document.getElementById('typed-output');
+function type(){
+  const phrase=phrases[pi];
+  if(!deleting){ci++;el.innerHTML=phrase.slice(0,ci)+'<span class="blink-cursor"></span>';
+    if(ci===phrase.length){deleting=true;setTimeout(type,1800);return;}setTimeout(type,60);
+  }else{ci--;el.innerHTML=phrase.slice(0,ci)+'<span class="blink-cursor"></span>';
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;setTimeout(type,400);return;}setTimeout(type,30);}
+}
+type();
+
+// 2. 團隊成員資料
+const members={
+  PGpenguin72:{role:'team lead',skills:['osint','web']},
+  zackzheng1121:{role:'team member',skills:['osint']},
+  Leaf_0223:{role:'team member',skills:['reverse','web']}
+};
+
+// 3. F12 開發人員工具彩蛋 (參考 Ivon 的網頁彩蛋作法)
+console.log(
+  ">> Oh? Look who found the developer console. Clever boy.\n" +
+  ">> Use this token in the website terminal to get your prize.\n" +
+  ">> SECRET_TOKEN: c0ns0l3_pwn3r_2026",
+  "font-family: 'JetBrains Mono', monospace; color: #00e5ff; background: #08080f; padding: 15px; line-height: 1.5; font-size: 12px; font-weight: bold;"
+);
+
+// 4. JQuery Terminal 邏輯
+$(function(){
+  $('#term').terminal({
+    help: function(){
+      this.echo('[[;#00e5ff;]available commands:]');
+      this.echo('  [[;#a0a0c0;]help]            — show this message');
+      this.echo('  [[;#a0a0c0;]whoami]          — team info & CTFtime link');
+      this.echo('  [[;#a0a0c0;]members]         — list team members');
+      this.echo('  [[;#a0a0c0;]member <handle>] — member details');
+      this.echo('  [[;#a0a0c0;]ctfs]            — recent competitions');
+      this.echo('  [[;#a0a0c0;]ctftime]         — view CTFtime profile');
+      this.echo('  [[;#a0a0c0;]neofetch]        — show system info & ASCII art');
+      this.echo('  [[;#a0a0c0;]writeups]        — list solution reports');
+      this.echo('  [[;#a0a0c0;]flag <token>]    — claim your flag if you found the secret');
+      this.echo('  [[;#a0a0c0;]clear]           — clear terminal');
+    },
+    whoami: function(){
+      this.echo('[[;#00e5ff;]0xD34DB33F] — CTF team from Taiwan');
+      this.echo('founded: 2026 | members: 3 | status: [[;#00e5ff;]active]');
+      this.echo('CTFtime: [[;#00e5ff;]https://ctftime.org/team/440429]');
+    },
+    members: function(){
+      this.echo('[[;#00e5ff;]team roster:]');
+      Object.entries(members).forEach(([h,m])=>{
+        this.echo(`  [[;#a0a0c0;]${h}] — ${m.role} [${m.skills.join(', ')}]`);
+      });
+    },
+    member: function(handle){
+      if(!handle){this.echo('[[;#ff4455;]usage: member <handle>]');return;}
+      const m=members[handle];
+      if(!m){this.echo(`[[;#ff4455;]member not found: ${handle}]`);return;}
+      this.echo(`[[;#00e5ff;]${handle}]`);
+      this.echo(`  role:   ${m.role}`);
+      this.echo(`  skills: ${m.skills.join(', ')}`);
+    },
+    ctfs: function(){
+      this.echo('[[;#00e5ff;]recent competitions:]');
+      this.echo('  [[;#a0a0c0;]NHNC 2026]  — placement: ~');
+    },
+    ctftime: function(){
+      this.echo('Redirecting to CTFtime profile...');
+      window.open('https://ctftime.org/team/440429', '_blank');
+    },
+    neofetch: function(){
+      this.echo('[[;#00e5ff;]  ________        ________  ________  ]');
+      this.echo('[[;#00e5ff;]  \\_____  \\      /  _____/ /  _____/  ]');
+      this.echo('[[;#00e5ff;]   /   |   \\    /   \\  ___/   \\  ___  ]');
+      this.echo('[[;#00e5ff;]  /    |    \\   \\    \\_\\  \\    \\_\\  \\ ]');
+      this.echo('[[;#00e5ff;]  \\_______  /____\\______  /\\______  / ]');
+      this.echo('[[;#00e5ff;]          \\/_____/      \\/        \\/  ]');
+      this.echo('--------------------------------------------');
+      this.echo('[[;#a0a0c0;]OS:]        0xD34DB33F Core v2026.6');
+      this.echo('[[;#a0a0c0;]HOST:]      Taiwan CTF Team');
+      this.echo('[[;#a0a0c0;]STATUS:]    Active // No Ls taken.');
+      this.echo('[[;#a0a0c0;]MEMBERS:]   3 Active Units');
+      this.echo('[[;#a0a0c0;]CTFtime:]   team/440429');
+      this.echo('[[;#a0a0c0;]SHELL:]     JQuery-Terminal-Custom');
+    },
+    writeups: function(){
+      this.echo('[[;#ffcc00;]// 目前從缺 (Coming soon...)]');
+      this.echo('We are currently busy pwning. Writeups will be deployed shortly.');
+    },
+    // 連動 F12 彩蛋的驗證邏輯
+    flag: function(token){
+      if(!token) {
+        this.echo('[[;#ff4455;]nice try.]');
+        setTimeout(()=>this.echo('[[;#555577;]...but there\'s no flag here. go earn one. (Hint: F12)]'),600);
+        return;
+      }
+      if(token === 'c0ns0l3_pwn3r_2026') {
+        this.echo('[[;#00e5ff;]Access Granted. Analyzing environment...]');
+        setTimeout(()=>this.echo('[[;#00e5ff;]SUCCESS: flag{f12_c0ns0l3_h4ck3r_34st3r_egg}]'), 800);
+      } else {
+        this.echo('[[;#ff4455;]Invalid token. Keep hunting.]');
+      }
+    },
+    clear: function(){this.clear();}
+  },{
+    greetings: '[[;#00e5ff;]0xD34DB33F.top] — type [[;#a0a0c0;]help] to get started\n',
+    prompt: '[[;#00e5ff;]guest@0xD34DB33F][[;#555;]:~] $ ',
+    checkArity: false,
+    height: 240,
+    background: '#0a0a12',
+    outputLimit: 80,
+    focus: true
+  });
+});
+</script>
+</body>
+</html>
